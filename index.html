@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>EXOSWARM</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: monospace; }
+    body { background: #000; overflow: hidden; user-select: none; color: #e5e7eb; }
+    canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+    #game-3d { image-rendering: pixelated; image-rendering: crisp-edges; }
+    #game-2d { pointer-events: none; }
+    #lobby-ui {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: rgba(10, 14, 20, 0.88); z-index: 20;
+    }
+    .lobby-card {
+      width: 340px; padding: 24px; background: #111827; border: 2px solid #22d3ee;
+      display: flex; flex-direction: column; gap: 12px; text-align: center;
+    }
+    .lobby-card h1 { font-size: 18px; color: #22d3ee; letter-spacing: 1px; }
+    .lobby-card button, .lobby-card input {
+      padding: 10px; font-size: 13px; border: 1px solid #374151; background: #1f2937; color: #f9fafb;
+    }
+    .lobby-card button { cursor: pointer; font-weight: bold; }
+    .lobby-card button:hover { border-color: #22d3ee; color: #22d3ee; }
+    .join-row { display: flex; gap: 6px; }
+    .join-row input { flex: 1; text-transform: uppercase; }
+    #lobby-status { font-size: 12px; color: #f59e0b; min-height: 16px; }
+    #room-banner {
+      position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
+      display: none; align-items: center; gap: 8px; padding: 6px 10px;
+      background: rgba(17, 24, 39, 0.9); border: 1px solid #22d3ee; z-index: 15; font-size: 12px;
+    }
+    #room-banner button {
+      padding: 3px 8px; background: #0e7490; color: #fff; border: none; cursor: pointer; font-size: 11px;
+    }
+  </style>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="game-3d"></canvas>
+  <canvas id="game-2d"></canvas>
+
+  <div id="lobby-ui">
+    <div class="lobby-card">
+      <h1>EXOSWARM</h1>
+      <button id="btn-solo">SOLO (Offline)</button>
+      <button id="btn-host">CRIAR SALA (Host)</button>
+      <div class="join-row">
+        <input id="room-input" type="text" placeholder="Código da Sala" maxlength="12" />
+        <button id="btn-join">ENTRAR (Co-op)</button>
+      </div>
+      <div id="lobby-status"></div>
+    </div>
+  </div>
+
+  <div id="room-banner">
+    <span id="room-code-label">SALA: ----</span>
+    <button id="btn-copy">COPIAR</button>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
